@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ลายผ้าเมืองภูเก็ต | เว็บเกมจำลองการทำผ้าพิมพ์ลายอีโคปริ้นท์</title>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;700&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6fafa; --surface:#ffffff; --ink:#10283f; --muted:#4b6074;
+  --sea:#12355b; --teal:#1f8a8a; --sun:#f2c14e; --coral:#e8737a; --line:#d5e3e6;
+  --on-sea:#ffffff;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0c1b2b; --surface:#12263a; --ink:#eaf3f5; --muted:#a6bac6; --line:#23405a;
+    --sea:#0a2540; --teal:#4fc1c1;
+  }
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Sarabun",system-ui,sans-serif;font-size:1.05rem;line-height:1.75}
+h1,h2,h3{font-family:"Prompt","Sarabun",sans-serif;line-height:1.3;margin:0 0 .5em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+
+/* nav */
+nav{background:var(--sea);color:var(--on-sea)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;padding-top:12px;padding-bottom:12px}
+nav strong{font-family:"Prompt",sans-serif;margin-right:auto}
+nav a{text-decoration:none;font-size:.95rem;padding:2px 0;border-bottom:2px solid transparent}
+nav a:hover{border-color:var(--sun)}
+
+/* hero: block-printed fabric pattern */
+.hero{background:var(--sea);color:var(--on-sea);position:relative;overflow:hidden}
+.hero::before{
+  content:"";position:absolute;inset:0;opacity:.22;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23f2c14e' stroke-width='2'%3E%3Cpath d='M36 6c8 8 8 20 0 30-8-10-8-22 0-30z'/%3E%3Cpath d='M6 36c10-8 22-8 30 0-10 8-22 8-30 0z'/%3E%3Ccircle cx='36' cy='36' r='4' fill='%23e8737a' stroke='none'/%3E%3Cpath d='M0 66c8-6 16-6 24 0M48 66c8-6 16-6 24 0'/%3E%3C/g%3E%3C/svg%3E");
+}
+.hero .wrap{position:relative;padding-top:64px;padding-bottom:72px}
+.hero h1{font-size:clamp(2rem,6vw,3.4rem);max-width:15em}
+.hero p{max-width:34em;font-size:1.15rem;color:#dbe9ef}
+.btn{display:inline-block;background:var(--sun);color:#10283f;font-family:"Prompt",sans-serif;font-weight:700;text-decoration:none;padding:14px 28px;border-radius:999px;margin:8px 10px 0 0}
+.btn:hover{background:#ffd56e}
+.btn.ghost{background:transparent;color:#fff;border:2px solid #fff}
+.btn.ghost:hover{background:rgba(255,255,255,.12)}
+
+section{padding:56px 0}
+section:nth-of-type(even){background:var(--surface)}
+h2{font-size:1.7rem}
+.lead{color:var(--muted);max-width:40em}
+
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
+section:nth-of-type(even) .card{background:var(--bg)}
+.card h3{font-size:1.1rem}
+.card p{margin:0;color:var(--muted);font-size:.98rem}
+
+/* process steps: real sequence, so numbered */
+ol.steps{list-style:none;margin:28px 0 0;padding:0;counter-reset:s;border-left:3px solid var(--teal);}
+ol.steps li{counter-increment:s;position:relative;padding:0 0 26px 34px}
+ol.steps li::before{content:counter(s);position:absolute;left:-17px;top:0;width:31px;height:31px;border-radius:50%;background:var(--sun);color:#10283f;font:700 .95rem "Prompt",sans-serif;display:grid;place-items:center}
+ol.steps h3{font-size:1.1rem;margin-bottom:.15em}
+ol.steps p{margin:0;color:var(--muted)}
+.tag{display:inline-block;font-size:.82rem;background:var(--teal);color:#fff;padding:1px 10px;border-radius:999px;margin-left:8px;vertical-align:middle}
+
+.note{border-left:4px solid var(--coral);background:var(--surface);padding:12px 16px;border-radius:0 10px 10px 0;margin-top:20px;color:var(--muted);font-size:.95rem}
+
+.how{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:22px}
+.how div{border-top:4px solid var(--teal);padding-top:10px}
+.how b{font-family:"Prompt",sans-serif}
+
+footer{background:var(--sea);color:#cfe0e8;padding:36px 0;font-size:.95rem}
+footer h2{color:#fff;font-size:1.2rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav aria-label="เมนูหลัก">
+  <div class="wrap">
+    <strong>ลายผ้าเมืองภูเก็ต</strong>
+    <a href="#about">ที่มาโครงงาน</a>
+    <a href="#wisdom">ภูมิปัญญา</a>
+    <a href="#game">เกี่ยวกับเกม</a>
+    <a href="#process">ขั้นตอนการทำ</a>
+    <a href="#howto">วิธีเล่น</a>
+    <a href="#team">ผู้จัดทำ</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>ลองทำผ้าพิมพ์ลายอีโคปริ้นท์ภูเก็ต ผ่านเกมบนเว็บ</h1>
+    <p>เรียนรู้ภูมิปัญญาท้องถิ่นของจังหวัดภูเก็ต ตั้งแต่การเก็บใบไม้ดอกไม้ จัดวางลาย ไปจนถึงผ้าผืนสำเร็จ ผ่านเกมบน Roblox ที่ให้คุณทดลองทางวิทยาศาสตร์ ทำผ้า นำไปขาย และปลดล็อกสิ่งใหม่ ๆ</p>
+    <!-- TODO: ใส่ลิงก์เกม Roblox จริงแทน "#" (ทั้งปุ่ม play และ play2) -->
+    <a class="btn" href="#" id="play">เล่นเกม</a>
+    <a class="btn ghost" href="#process">ดูขั้นตอนการทำผ้า</a>
+  </div>
+</header>
+
+<main>
+<section id="about">
+  <div class="wrap">
+    <h2>ที่มาของโครงงาน</h2>
+    <p class="lead">โครงงานนี้ศึกษาและพัฒนาเว็บเกมจำลองกระบวนการทำผ้าพิมพ์ลายอีโคปริ้นท์ (Eco Print) จังหวัดภูเก็ต เพื่อให้นักเรียนและผู้สนใจเข้าถึงภูมิปัญญาท้องถิ่นได้ง่ายขึ้น เรียนรู้ผ่านการลงมือเล่น และเห็นคุณค่าของงานหัตถกรรมในชุมชน</p>
+    <div class="grid">
+      <div class="card"><h3>วัตถุประสงค์</h3><p>ศึกษากระบวนการทำผ้าพิมพ์ลายอีโคปริ้นท์ภูเก็ต พัฒนาเว็บเกมจำลอง และส่งเสริมการเรียนรู้ภูมิปัญญาท้องถิ่น</p></div>
+      <div class="card"><h3>กลุ่มเป้าหมาย</h3><p>นักเรียน นักศึกษา และผู้สนใจงานหัตถกรรมท้องถิ่น</p></div>
+      <div class="card"><h3>สิ่งที่จะได้เรียนรู้</h3><p>ลำดับขั้นตอนการทำผ้าพิมพ์ ลวดลายประจำถิ่น และคุณค่าของงานฝีมือ</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="wisdom">
+  <div class="wrap">
+    <h2>อีโคปริ้นท์คืออะไร</h2>
+    <p class="lead">อีโคปริ้นท์คือการนำใบไม้และดอกไม้สดมาจัดวางบนผ้า แล้วม้วนห่อและนึ่งให้สีและรูปร่างตามธรรมชาติของพืชถ่ายทอดลงเป็นลวดลาย ไม่ต้องใช้บล็อกพิมพ์หรือสีเคมี และแต่ละผืนจะไม่ซ้ำกัน</p>
+    <div class="grid">
+      <div class="card"><h3>พืชท้องถิ่นภูเก็ต</h3><p>ใบไม้และดอกไม้ที่หาได้ในพื้นที่ แต่ละชนิดให้สีและลายต่างกัน</p></div>
+      <div class="card"><h3>สีจากธรรมชาติ</h3><p>สีที่ได้จากพืชโดยตรง เป็นมิตรต่อสิ่งแวดล้อมและช่วยลดการใช้สีสังเคราะห์</p></div>
+      <div class="card"><h3>งานฝีมือชุมชน</h3><p>กลุ่มผู้ผลิตผ้าอีโคปริ้นท์ในภูเก็ตที่นำภูมิปัญญามาพัฒนาเป็นผลิตภัณฑ์</p></div>
+    </div>
+    <p class="note">ข้อมูลในส่วนนี้เป็นตัวอย่างทั่วไป กรุณาแทนด้วยข้อมูลที่ได้จากการสัมภาษณ์หรือค้นคว้าจริงของโครงงาน เช่น ชื่อพืชท้องถิ่นที่ใช้ ชื่อกลุ่มผู้ผลิต และแหล่งอ้างอิง</p>
+  </div>
+</section>
+
+<section id="game">
+  <div class="wrap">
+    <h2>เกี่ยวกับเกม</h2>
+    <p class="lead">เกมบน Roblox ที่ผู้เล่นรับบทเป็นนักทดลองผ้าอีโคปริ้นท์ในภูเก็ต ทดลองหาสูตรที่ให้สีและลายสวยที่สุด นำผ้าไปขาย แล้วใช้เงินปลดล็อกสิ่งใหม่ ๆ เพื่อทดลองต่อ</p>
+    <div class="grid">
+      <div class="card"><h3>1. ทดลองทำผ้า</h3><p>เลือกพืช สารช่วยติดสี และเวลานึ่ง แล้วสังเกตว่าแต่ละตัวแปรทำให้สีและลายบนผ้าเปลี่ยนไปอย่างไร พร้อมจดผลการทดลอง</p></div>
+      <div class="card"><h3>2. ขายผ้า</h3><p>นำผ้าไปขายและรับรายได้ ผ้าที่ลายสวยและคุณภาพดีขายได้ราคาสูงกว่า</p></div>
+      <div class="card"><h3>3. ปลดล็อกของใหม่</h3><p>ใช้เงินปลดล็อกพืชชนิดใหม่ สารช่วยติดสี อุปกรณ์ และห้องทดลองที่ดีขึ้น</p></div>
+      <div class="card"><h3>4. ค้นพบสูตรใหม่</h3><p>เมื่อมีของให้ทดลองมากขึ้น จะค้นพบสูตรและลายใหม่ที่ทำให้ผ้าสวยและขายได้มากขึ้น แล้ววนกลับไปทดลองต่อ</p></div>
+    </div>
+    <p class="note">รายละเอียดนี้เขียนตามแนวคิดเกมที่คุณเล่ามา ปรับให้ตรงกับระบบจริงในเกม เช่น ตัวแปรที่ทดลองได้ ไอเทม และสิ่งที่ปลดล็อกได้</p>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <h2>ขั้นตอนการทำผ้าอีโคปริ้นท์</h2>
+    <p class="lead">ขั้นตอนเหล่านี้คือด่านที่ผู้เล่นจะได้ทำในเกม</p>
+    <ol class="steps">
+      <li><h3>เก็บและเลือกใบไม้ดอกไม้ <span class="tag">ด่าน 1</span></h3><p>เลือกพืชที่ให้สีและลายชัด เช่น ใบที่มีแทนนินสูง ใบสดจะให้ลายดีกว่าใบแห้ง</p></li>
+      <li><h3>เตรียมผ้า <span class="tag">ด่าน 2</span></h3><p>ซักล้างผ้าให้สะอาด แล้วแช่น้ำยาช่วยให้สีติด (มอร์แดนท์) เพื่อให้ผ้ารับสีจากพืชได้ดี</p></li>
+      <li><h3>จัดวางลายบนผ้า <span class="tag">ด่าน 3</span></h3><p>ปูผ้าให้เรียบ แล้วจัดวางใบไม้ดอกไม้ให้เกิดองค์ประกอบลายตามต้องการ</p></li>
+      <li><h3>ม้วนและมัดให้แน่น <span class="tag">ด่าน 4</span></h3><p>พับผ้าทับใบไม้ ม้วนรอบแกน แล้วมัดให้แน่น เพื่อให้ใบไม้แนบกับผ้าตลอดการนึ่ง</p></li>
+      <li><h3>นึ่ง คลี่ผ้า และผึ่งให้แห้ง <span class="tag">ด่าน 5</span></h3><p>นำผ้าที่ม้วนไปนึ่งตามเวลา ปล่อยให้เย็น แล้วคลี่ผ้าออกดูลาย ผึ่งให้แห้งในที่ร่ม</p></li>
+    </ol>
+    <p class="note">ปรับชื่อขั้นตอน เวลานึ่ง ชนิดพืช และชนิดสารช่วยติดสีให้ตรงกับเกมที่เพื่อนของคุณทำ และตรงกับข้อมูลจริงจากผู้ผลิตผ้าในภูเก็ต</p>
+  </div>
+</section>
+
+<section id="howto">
+  <div class="wrap">
+    <h2>วิธีเล่น</h2>
+    <div class="how">
+      <div><b>1. เปิดเกมใน Roblox</b><br>กดปุ่ม “เล่นเกม” ที่ด้านบนของหน้า</div>
+      <div><b>2. ทดลองทำผ้า</b><br>เลือกพืช สารช่วยติดสี และเวลานึ่ง แล้วดูผลที่ได้</div>
+      <div><b>3. ขายผ้าและปลดล็อก</b><br>นำผ้าไปขาย แล้วใช้เงินปลดล็อกของใหม่</div>
+    </div>
+    <p><a class="btn" href="#" id="play2">เล่นเกม</a></p>
+  </div>
+</section>
+
+<section id="team">
+  <div class="wrap">
+    <h2>ผู้จัดทำ</h2>
+    <div class="grid">
+      <div class="card"><h3>ชื่อ–นามสกุล</h3><p>หน้าที่: ออกแบบและพัฒนาเว็บไซต์</p></div>
+      <div class="card"><h3>ชื่อ–นามสกุล</h3><p>หน้าที่: พัฒนาเกมบน Roblox</p></div>
+      <div class="card"><h3>ชื่อครูที่ปรึกษา</h3><p>ครูที่ปรึกษาโครงงาน</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>ลายผ้าเมืองภูเก็ต</h2>
+    <p>โครงงานเว็บเกมเพื่อส่งเสริมการเรียนรู้ภูมิปัญญาท้องถิ่น · ชื่อโรงเรียน · ปีการศึกษา</p>
+  </div>
+</footer>
+
+</body>
+</html>
