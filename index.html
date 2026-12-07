@@ -3,191 +3,318 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ลายผ้าเมืองภูเก็ต | เว็บเกมจำลองการทำผ้าพิมพ์ลายอีโคปริ้นท์</title>
-<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;700&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<title>ลายผ้าเมืองภูเก็ต | เกมผ้าพิมพ์ลายอีโคปริ้นท์</title>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600;700&family=Sarabun:wght@400;600&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f6fafa; --surface:#ffffff; --ink:#10283f; --muted:#4b6074;
-  --sea:#12355b; --teal:#1f8a8a; --sun:#f2c14e; --coral:#e8737a; --line:#d5e3e6;
-  --on-sea:#ffffff;
-  box-sizing:border-box;
-  padding-top:env(safe-area-inset-top,0px);
-  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#07151f; --bg2:#0b2230; --card:#0f2d3d; --ink:#eaf4f2; --muted:#9db8b9;
+  --teal:#3fc1b0; --sun:#f2c14e; --coral:#e8737a; --line:rgba(255,255,255,.12);
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
 }
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --bg:#0c1b2b; --surface:#12263a; --ink:#eaf3f5; --muted:#a6bac6; --line:#23405a;
-    --sea:#0a2540; --teal:#4fc1c1;
-  }
-}
-*,*::before,*::after{box-sizing:inherit}
-html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Sarabun",system-ui,sans-serif;font-size:1.05rem;line-height:1.75}
-h1,h2,h3{font-family:"Prompt","Sarabun",sans-serif;line-height:1.3;margin:0 0 .5em}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Sarabun",system-ui,sans-serif;font-size:1.05rem;line-height:1.75;overflow-x:hidden}
+h1,h2,h3{font-family:"Prompt","Sarabun",sans-serif;line-height:1.25;margin:0 0 .4em}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--sun);outline-offset:3px}
-.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+.px{font-family:"Pixelify Sans","Prompt",sans-serif;letter-spacing:.12em;text-transform:uppercase;font-size:.8rem;color:var(--teal)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
 
 /* nav */
-nav{background:var(--sea);color:var(--on-sea)}
-nav .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;padding-top:12px;padding-bottom:12px}
-nav strong{font-family:"Prompt",sans-serif;margin-right:auto}
-nav a{text-decoration:none;font-size:.95rem;padding:2px 0;border-bottom:2px solid transparent}
-nav a:hover{border-color:var(--sun)}
+header.top{position:fixed;inset:0 0 auto 0;z-index:50;background:linear-gradient(#07151fe6,#07151f00);backdrop-filter:blur(6px)}
+header.top .wrap{display:flex;align-items:center;gap:6px 22px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+.brand{font-family:"Prompt",sans-serif;font-weight:700;margin-right:auto;text-decoration:none}
+.brand span{color:var(--sun)}
+header.top a.l{text-decoration:none;font-size:.95rem;color:var(--muted)}
+header.top a.l:hover{color:var(--ink)}
+.btn{display:inline-block;background:var(--sun);color:#10283f;font-family:"Prompt",sans-serif;font-weight:700;text-decoration:none;padding:12px 26px;border-radius:999px;border:0;cursor:pointer;font-size:1rem;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px #f2c14e44}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn.ghost:hover{border-color:var(--ink);box-shadow:none}
+.btn.sm{padding:8px 18px;font-size:.9rem}
 
-/* hero: block-printed fabric pattern */
-.hero{background:var(--sea);color:var(--on-sea);position:relative;overflow:hidden}
-.hero::before{
-  content:"";position:absolute;inset:0;opacity:.22;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23f2c14e' stroke-width='2'%3E%3Cpath d='M36 6c8 8 8 20 0 30-8-10-8-22 0-30z'/%3E%3Cpath d='M6 36c10-8 22-8 30 0-10 8-22 8-30 0z'/%3E%3Ccircle cx='36' cy='36' r='4' fill='%23e8737a' stroke='none'/%3E%3Cpath d='M0 66c8-6 16-6 24 0M48 66c8-6 16-6 24 0'/%3E%3C/g%3E%3C/svg%3E");
-}
-.hero .wrap{position:relative;padding-top:64px;padding-bottom:72px}
-.hero h1{font-size:clamp(2rem,6vw,3.4rem);max-width:15em}
-.hero p{max-width:34em;font-size:1.15rem;color:#dbe9ef}
-.btn{display:inline-block;background:var(--sun);color:#10283f;font-family:"Prompt",sans-serif;font-weight:700;text-decoration:none;padding:14px 28px;border-radius:999px;margin:8px 10px 0 0}
-.btn:hover{background:#ffd56e}
-.btn.ghost{background:transparent;color:#fff;border:2px solid #fff}
-.btn.ghost:hover{background:rgba(255,255,255,.12)}
+/* hero */
+.hero{min-height:100svh;position:relative;display:flex;align-items:center;overflow:hidden;
+  background:radial-gradient(ellipse at 70% 20%,#14586088,transparent 60%),radial-gradient(ellipse at 10% 90%,#e8737a22,transparent 50%),linear-gradient(#07151f,#0b2230)}
+.hero .wrap{position:relative;z-index:2;padding-top:110px;padding-bottom:60px}
+.hero h1{font-size:clamp(2.4rem,8vw,5.2rem);margin:.2em 0 .25em;max-width:11em}
+.hero h1 em{font-style:normal;color:var(--sun)}
+.hero p.sub{max-width:36em;color:var(--muted);font-size:1.15rem}
+.cta{margin-top:26px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.note-s{font-size:.85rem;color:var(--muted);width:100%;margin-top:4px}
+.entry{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:48px}
+.entry a{display:block;text-decoration:none;border:1px solid var(--line);background:#ffffff08;border-radius:16px;padding:18px 20px;transition:.2s}
+.entry a:hover{border-color:var(--teal);background:#3fc1b012;transform:translateY(-3px)}
+.entry b{display:block;font-family:"Prompt",sans-serif;font-size:1.15rem}
+.entry small{color:var(--muted)}
+.leaf-fall{position:absolute;top:-60px;width:34px;opacity:.55;animation:fall linear infinite;z-index:1;pointer-events:none}
+@keyframes fall{to{transform:translate3d(var(--dx),115svh,0) rotate(var(--rot))}}
+.marquee{position:absolute;bottom:0;left:0;right:0;border-top:1px solid var(--line);background:#00000033;overflow:hidden;white-space:nowrap;z-index:2}
+.marquee div{display:inline-block;padding:10px 0;animation:mq 30s linear infinite;color:var(--muted);font-family:"Pixelify Sans",sans-serif;letter-spacing:.2em;font-size:.85rem}
+.marquee span{margin:0 28px}
+@keyframes mq{to{transform:translateX(-50%)}}
 
-section{padding:56px 0}
-section:nth-of-type(even){background:var(--surface)}
-h2{font-size:1.7rem}
-.lead{color:var(--muted);max-width:40em}
+section.s{padding:96px 0;position:relative}
+section.s.alt{background:var(--bg2)}
+.head{margin-bottom:34px;max-width:42em}
+.head h2{font-size:clamp(1.8rem,4.5vw,2.8rem)}
+.head p{color:var(--muted)}
 
-.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:24px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
-section:nth-of-type(even) .card{background:var(--bg)}
-.card h3{font-size:1.1rem}
+/* story intro */
+.about-grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.card .px{display:block;margin-bottom:6px}
 .card p{margin:0;color:var(--muted);font-size:.98rem}
 
-/* process steps: real sequence, so numbered */
-ol.steps{list-style:none;margin:28px 0 0;padding:0;counter-reset:s;border-left:3px solid var(--teal);}
-ol.steps li{counter-increment:s;position:relative;padding:0 0 26px 34px}
-ol.steps li::before{content:counter(s);position:absolute;left:-17px;top:0;width:31px;height:31px;border-radius:50%;background:var(--sun);color:#10283f;font:700 .95rem "Prompt",sans-serif;display:grid;place-items:center}
-ol.steps h3{font-size:1.1rem;margin-bottom:.15em}
-ol.steps p{margin:0;color:var(--muted)}
-.tag{display:inline-block;font-size:.82rem;background:var(--teal);color:#fff;padding:1px 10px;border-radius:999px;margin-left:8px;vertical-align:middle}
+/* scenes */
+.scene-nav{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.scene-nav .count{font-family:"Pixelify Sans",sans-serif;color:var(--sun);margin-right:auto;letter-spacing:.15em}
+.round{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:#ffffff0a;color:var(--ink);font-size:1.3rem;cursor:pointer}
+.round:hover{border-color:var(--teal)}
+.track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;scrollbar-width:thin}
+.scene{flex:0 0 min(86%,520px);scroll-snap-align:start;border-radius:22px;border:1px solid var(--line);overflow:hidden;background:var(--card);display:flex;flex-direction:column}
+.art{height:190px;position:relative;display:grid;place-items:center;overflow:hidden}
+.art svg{width:120px;filter:drop-shadow(0 6px 14px #0006)}
+.art .big{position:absolute;left:14px;top:2px;font-family:"Pixelify Sans",sans-serif;font-size:4.6rem;color:#ffffff30;line-height:1}
+.scene .body{padding:22px}
+.scene h3{font-size:1.25rem}
+.scene p{margin:0;color:var(--muted);font-size:.98rem}
+.tag{display:inline-block;font-size:.78rem;background:var(--teal);color:#06232a;padding:1px 10px;border-radius:999px;font-weight:600;margin-bottom:8px}
 
-.note{border-left:4px solid var(--coral);background:var(--surface);padding:12px 16px;border-radius:0 10px 10px 0;margin-top:20px;color:var(--muted);font-size:.95rem}
+/* herbarium */
+.herb{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.herb button{all:unset;cursor:pointer;display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 10px 14px;text-align:center;transition:.2s}
+.herb button:hover,.herb button:focus-visible{border-color:var(--sun);transform:translateY(-4px) rotate(-1deg)}
+.herb svg{width:70px;height:70px}
+.herb b{display:block;font-family:"Prompt",sans-serif;font-size:.98rem;margin-top:6px}
+.herb small{color:var(--muted);font-size:.8rem}
+.warn{margin-top:26px;border-left:4px solid var(--coral);background:#e8737a14;padding:12px 16px;border-radius:0 12px 12px 0;color:var(--muted);font-size:.95rem}
 
-.how{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:22px}
-.how div{border-top:4px solid var(--teal);padding-top:10px}
-.how b{font-family:"Prompt",sans-serif}
+/* modal */
+.modal{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+.modal.open{display:flex}
+.panel{background:var(--bg2);border:1px solid var(--line);border-radius:22px;max-width:640px;width:100%;max-height:90svh;overflow:auto;padding:26px;position:relative}
+.panel .x{position:absolute;right:14px;top:14px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.pair figure{margin:0;border-radius:14px;padding:14px;text-align:center;background:#ffffff08;border:1px solid var(--line)}
+.pair .cloth{background:#e9e1d0;border-radius:10px;height:110px;display:grid;place-items:center}
+.pair svg{width:84px}
+.pair figcaption{font-size:.85rem;color:var(--muted);margin-top:6px}
 
-footer{background:var(--sea);color:#cfe0e8;padding:36px 0;font-size:.95rem}
-footer h2{color:#fff;font-size:1.2rem}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* loop */
+.loop{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));counter-reset:l}
+.loop .card{counter-increment:l;position:relative;padding-top:46px}
+.loop .card::before{content:"0" counter(l);position:absolute;left:22px;top:12px;font-family:"Pixelify Sans",sans-serif;color:var(--sun);font-size:1.5rem}
+
+.team{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.big-cta{text-align:center;padding:90px 0;background:radial-gradient(ellipse at center,#3fc1b022,transparent 65%)}
+.big-cta h2{font-size:clamp(1.8rem,5vw,3rem)}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:.9rem;text-align:center}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--coral);color:#2b0a0d;padding:10px 18px;border-radius:12px;z-index:200;display:none;max-width:90%}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+@media (max-width:620px){header.top a.l{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.leaf-fall,.marquee div{animation:none}.reveal{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
 
-<nav aria-label="เมนูหลัก">
+<header class="top">
   <div class="wrap">
-    <strong>ลายผ้าเมืองภูเก็ต</strong>
-    <a href="#about">ที่มาโครงงาน</a>
-    <a href="#wisdom">ภูมิปัญญา</a>
-    <a href="#game">เกี่ยวกับเกม</a>
-    <a href="#process">ขั้นตอนการทำ</a>
-    <a href="#howto">วิธีเล่น</a>
-    <a href="#team">ผู้จัดทำ</a>
-  </div>
-</nav>
-
-<header class="hero">
-  <div class="wrap">
-    <h1>ลองทำผ้าพิมพ์ลายอีโคปริ้นท์ภูเก็ต ผ่านเกมบนเว็บ</h1>
-    <p>เรียนรู้ภูมิปัญญาท้องถิ่นของจังหวัดภูเก็ต ตั้งแต่การเก็บใบไม้ดอกไม้ จัดวางลาย ไปจนถึงผ้าผืนสำเร็จ ผ่านเกมบน Roblox ที่ให้คุณทดลองทางวิทยาศาสตร์ ทำผ้า นำไปขาย และปลดล็อกสิ่งใหม่ ๆ</p>
-    <!-- TODO: ใส่ลิงก์เกม Roblox จริงแทน "#" (ทั้งปุ่ม play และ play2) -->
-    <a class="btn" href="#" id="play">เล่นเกม</a>
-    <a class="btn ghost" href="#process">ดูขั้นตอนการทำผ้า</a>
+    <a class="brand" href="#home">ลายผ้า<span>เมืองภูเก็ต</span></a>
+    <a class="l" href="#about">ที่มา</a>
+    <a class="l" href="#process">ขั้นตอน</a>
+    <a class="l" href="#herbarium">สมุดพรรณไม้</a>
+    <a class="l" href="#game">เกี่ยวกับเกม</a>
+    <a class="l" href="#team">ผู้จัดทำ</a>
+    <a class="btn sm play" href="#" target="_blank" rel="noopener">▶ เริ่มเกม</a>
   </div>
 </header>
 
-<main>
-<section id="about">
+<main id="home">
+<div class="hero">
+  <div id="leaves" aria-hidden="true"></div>
   <div class="wrap">
-    <h2>ที่มาของโครงงาน</h2>
-    <p class="lead">โครงงานนี้ศึกษาและพัฒนาเว็บเกมจำลองกระบวนการทำผ้าพิมพ์ลายอีโคปริ้นท์ (Eco Print) จังหวัดภูเก็ต เพื่อให้นักเรียนและผู้สนใจเข้าถึงภูมิปัญญาท้องถิ่นได้ง่ายขึ้น เรียนรู้ผ่านการลงมือเล่น และเห็นคุณค่าของงานหัตถกรรมในชุมชน</p>
-    <div class="grid">
-      <div class="card"><h3>วัตถุประสงค์</h3><p>ศึกษากระบวนการทำผ้าพิมพ์ลายอีโคปริ้นท์ภูเก็ต พัฒนาเว็บเกมจำลอง และส่งเสริมการเรียนรู้ภูมิปัญญาท้องถิ่น</p></div>
-      <div class="card"><h3>กลุ่มเป้าหมาย</h3><p>นักเรียน นักศึกษา และผู้สนใจงานหัตถกรรมท้องถิ่น</p></div>
-      <div class="card"><h3>สิ่งที่จะได้เรียนรู้</h3><p>ลำดับขั้นตอนการทำผ้าพิมพ์ ลวดลายประจำถิ่น และคุณค่าของงานฝีมือ</p></div>
+    <div class="px">Phuket Eco Print · Web Game</div>
+    <h1>ลายผ้า<em>เมืองภูเก็ต</em><br>รอยพิมพ์จากใบไม้</h1>
+    <p class="sub">เกมบน Roblox ที่พาคุณทดลองทำผ้าพิมพ์ลายอีโคปริ้นท์ เลือกพืช ปรับสูตร นึ่งผ้า ขายผลงาน แล้วเรียนรู้ภูมิปัญญาท้องถิ่นของภูเก็ตไปพร้อมกัน</p>
+    <div class="cta">
+      <a class="btn play" href="#" target="_blank" rel="noopener">▶ เริ่มเกม</a>
+      <a class="btn ghost" href="#process">ดูขั้นตอนการทำผ้า</a>
+      <span class="note-s">เกมจะเปิดในแท็บใหม่</span>
+    </div>
+    <div class="entry">
+      <a href="#process"><span class="px">01</span><b>ขั้นตอนการทำผ้า</b><small>5 ด่านที่ต้องผ่าน</small></a>
+      <a href="#herbarium"><span class="px">02</span><b>สมุดพรรณไม้</b><small>พืชที่ใช้พิมพ์ลาย</small></a>
+      <a href="#game"><span class="px">03</span><b>เกี่ยวกับเกม</b><small>แนวเกมและเป้าหมาย</small></a>
+    </div>
+  </div>
+  <div class="marquee" aria-hidden="true"><div><span>ECO PRINT</span><span>ภูเก็ต</span><span>ภูมิปัญญาท้องถิ่น</span><span>สีจากธรรมชาติ</span><span>ECO PRINT</span><span>ภูเก็ต</span><span>ภูมิปัญญาท้องถิ่น</span><span>สีจากธรรมชาติ</span><span>ECO PRINT</span><span>ภูเก็ต</span><span>ภูมิปัญญาท้องถิ่น</span><span>สีจากธรรมชาติ</span><span>ECO PRINT</span><span>ภูเก็ต</span><span>ภูมิปัญญาท้องถิ่น</span><span>สีจากธรรมชาติ</span></div></div>
+</div>
+
+<section class="s" id="about">
+  <div class="wrap">
+    <div class="head reveal"><div class="px">About the project</div><h2>ที่มาของโครงงาน</h2>
+    <p>โครงงานนี้ศึกษาและพัฒนาเว็บเกมจำลองกระบวนการทำผ้าพิมพ์ลายอีโคปริ้นท์ จังหวัดภูเก็ต เพื่อให้นักเรียนและผู้สนใจเข้าถึงภูมิปัญญาท้องถิ่นได้ง่าย เรียนรู้ผ่านการลงมือเล่น และเห็นคุณค่าของงานหัตถกรรมในชุมชน</p></div>
+    <div class="about-grid">
+      <div class="card reveal"><span class="px">Objective</span><h3>วัตถุประสงค์</h3><p>ศึกษากระบวนการทำผ้าพิมพ์ลายอีโคปริ้นท์ภูเก็ต พัฒนาเว็บเกมจำลอง และส่งเสริมการเรียนรู้ภูมิปัญญาท้องถิ่น</p></div>
+      <div class="card reveal"><span class="px">Audience</span><h3>กลุ่มเป้าหมาย</h3><p>นักเรียน นักศึกษา และผู้สนใจงานหัตถกรรมท้องถิ่น</p></div>
+      <div class="card reveal"><span class="px">What is eco print</span><h3>อีโคปริ้นท์คืออะไร</h3><p>การนำใบไม้และดอกไม้สดมาจัดวางบนผ้า ม้วนห่อและนึ่ง ให้สีและรูปร่างของพืชถ่ายทอดลงเป็นลาย แต่ละผืนไม่ซ้ำกัน</p></div>
     </div>
   </div>
 </section>
 
-<section id="wisdom">
+<section class="s alt" id="process">
   <div class="wrap">
-    <h2>อีโคปริ้นท์คืออะไร</h2>
-    <p class="lead">อีโคปริ้นท์คือการนำใบไม้และดอกไม้สดมาจัดวางบนผ้า แล้วม้วนห่อและนึ่งให้สีและรูปร่างตามธรรมชาติของพืชถ่ายทอดลงเป็นลวดลาย ไม่ต้องใช้บล็อกพิมพ์หรือสีเคมี และแต่ละผืนจะไม่ซ้ำกัน</p>
-    <div class="grid">
-      <div class="card"><h3>พืชท้องถิ่นภูเก็ต</h3><p>ใบไม้และดอกไม้ที่หาได้ในพื้นที่ แต่ละชนิดให้สีและลายต่างกัน</p></div>
-      <div class="card"><h3>สีจากธรรมชาติ</h3><p>สีที่ได้จากพืชโดยตรง เป็นมิตรต่อสิ่งแวดล้อมและช่วยลดการใช้สีสังเคราะห์</p></div>
-      <div class="card"><h3>งานฝีมือชุมชน</h3><p>กลุ่มผู้ผลิตผ้าอีโคปริ้นท์ในภูเก็ตที่นำภูมิปัญญามาพัฒนาเป็นผลิตภัณฑ์</p></div>
+    <div class="head reveal"><div class="px">Process</div><h2>ขั้นตอนการทำผ้าอีโคปริ้นท์</h2><p>5 ด่านที่ผู้เล่นจะได้ลงมือทำในเกม เลื่อนหรือกดลูกศรเพื่อดูทีละด่าน</p></div>
+    <div class="scene-nav">
+      <span class="count" id="count">01 / 05</span>
+      <button class="round" id="prev" aria-label="ด่านก่อนหน้า">‹</button>
+      <button class="round" id="next" aria-label="ด่านถัดไป">›</button>
     </div>
-    <p class="note">ข้อมูลในส่วนนี้เป็นตัวอย่างทั่วไป กรุณาแทนด้วยข้อมูลที่ได้จากการสัมภาษณ์หรือค้นคว้าจริงของโครงงาน เช่น ชื่อพืชท้องถิ่นที่ใช้ ชื่อกลุ่มผู้ผลิต และแหล่งอ้างอิง</p>
+    <div class="track" id="track"></div>
   </div>
 </section>
 
-<section id="game">
+<section class="s" id="herbarium">
   <div class="wrap">
-    <h2>เกี่ยวกับเกม</h2>
-    <p class="lead">เกมบน Roblox ที่ผู้เล่นรับบทเป็นนักทดลองผ้าอีโคปริ้นท์ในภูเก็ต ทดลองหาสูตรที่ให้สีและลายสวยที่สุด นำผ้าไปขาย แล้วใช้เงินปลดล็อกสิ่งใหม่ ๆ เพื่อทดลองต่อ</p>
-    <div class="grid">
-      <div class="card"><h3>1. ทดลองทำผ้า</h3><p>เลือกพืช สารช่วยติดสี และเวลานึ่ง แล้วสังเกตว่าแต่ละตัวแปรทำให้สีและลายบนผ้าเปลี่ยนไปอย่างไร พร้อมจดผลการทดลอง</p></div>
-      <div class="card"><h3>2. ขายผ้า</h3><p>นำผ้าไปขายและรับรายได้ ผ้าที่ลายสวยและคุณภาพดีขายได้ราคาสูงกว่า</p></div>
-      <div class="card"><h3>3. ปลดล็อกของใหม่</h3><p>ใช้เงินปลดล็อกพืชชนิดใหม่ สารช่วยติดสี อุปกรณ์ และห้องทดลองที่ดีขึ้น</p></div>
-      <div class="card"><h3>4. ค้นพบสูตรใหม่</h3><p>เมื่อมีของให้ทดลองมากขึ้น จะค้นพบสูตรและลายใหม่ที่ทำให้ผ้าสวยและขายได้มากขึ้น แล้ววนกลับไปทดลองต่อ</p></div>
-    </div>
-    <p class="note">รายละเอียดนี้เขียนตามแนวคิดเกมที่คุณเล่ามา ปรับให้ตรงกับระบบจริงในเกม เช่น ตัวแปรที่ทดลองได้ ไอเทม และสิ่งที่ปลดล็อกได้</p>
+    <div class="head reveal"><div class="px">Herbarium</div><h2>สมุดพรรณไม้</h2><p>คลิกที่ใบไม้เพื่อดูลักษณะใบและแนวโน้มรอยพิมพ์บนผ้า</p></div>
+    <div class="herb" id="herb"></div>
+    <p class="warn"><b>ความปลอดภัย:</b> อย่ารับประทานพืชที่นำมาทดลอง ล้างมือหลังสัมผัส และให้ผู้ใหญ่ดูแลเมื่อทดลองพิมพ์ผ้า ภาพใบไม้เป็นภาพวาดจำลอง ไม่ใช่ภาพถ่ายจริง และผลที่ได้ขึ้นอยู่กับชนิดผ้า ความสดของใบ และวิธีเตรียมผ้า</p>
   </div>
 </section>
 
-<section id="process">
+<section class="s alt" id="game">
   <div class="wrap">
-    <h2>ขั้นตอนการทำผ้าอีโคปริ้นท์</h2>
-    <p class="lead">ขั้นตอนเหล่านี้คือด่านที่ผู้เล่นจะได้ทำในเกม</p>
-    <ol class="steps">
-      <li><h3>เก็บและเลือกใบไม้ดอกไม้ <span class="tag">ด่าน 1</span></h3><p>เลือกพืชที่ให้สีและลายชัด เช่น ใบที่มีแทนนินสูง ใบสดจะให้ลายดีกว่าใบแห้ง</p></li>
-      <li><h3>เตรียมผ้า <span class="tag">ด่าน 2</span></h3><p>ซักล้างผ้าให้สะอาด แล้วแช่น้ำยาช่วยให้สีติด (มอร์แดนท์) เพื่อให้ผ้ารับสีจากพืชได้ดี</p></li>
-      <li><h3>จัดวางลายบนผ้า <span class="tag">ด่าน 3</span></h3><p>ปูผ้าให้เรียบ แล้วจัดวางใบไม้ดอกไม้ให้เกิดองค์ประกอบลายตามต้องการ</p></li>
-      <li><h3>ม้วนและมัดให้แน่น <span class="tag">ด่าน 4</span></h3><p>พับผ้าทับใบไม้ ม้วนรอบแกน แล้วมัดให้แน่น เพื่อให้ใบไม้แนบกับผ้าตลอดการนึ่ง</p></li>
-      <li><h3>นึ่ง คลี่ผ้า และผึ่งให้แห้ง <span class="tag">ด่าน 5</span></h3><p>นำผ้าที่ม้วนไปนึ่งตามเวลา ปล่อยให้เย็น แล้วคลี่ผ้าออกดูลาย ผึ่งให้แห้งในที่ร่ม</p></li>
-    </ol>
-    <p class="note">ปรับชื่อขั้นตอน เวลานึ่ง ชนิดพืช และชนิดสารช่วยติดสีให้ตรงกับเกมที่เพื่อนของคุณทำ และตรงกับข้อมูลจริงจากผู้ผลิตผ้าในภูเก็ต</p>
-  </div>
-</section>
-
-<section id="howto">
-  <div class="wrap">
-    <h2>วิธีเล่น</h2>
-    <div class="how">
-      <div><b>1. เปิดเกมใน Roblox</b><br>กดปุ่ม “เล่นเกม” ที่ด้านบนของหน้า</div>
-      <div><b>2. ทดลองทำผ้า</b><br>เลือกพืช สารช่วยติดสี และเวลานึ่ง แล้วดูผลที่ได้</div>
-      <div><b>3. ขายผ้าและปลดล็อก</b><br>นำผ้าไปขาย แล้วใช้เงินปลดล็อกของใหม่</div>
-    </div>
-    <p><a class="btn" href="#" id="play2">เล่นเกม</a></p>
-  </div>
-</section>
-
-<section id="team">
-  <div class="wrap">
-    <h2>ผู้จัดทำ</h2>
-    <div class="grid">
-      <div class="card"><h3>ชื่อ–นามสกุล</h3><p>หน้าที่: ออกแบบและพัฒนาเว็บไซต์</p></div>
-      <div class="card"><h3>ชื่อ–นามสกุล</h3><p>หน้าที่: พัฒนาเกมบน Roblox</p></div>
-      <div class="card"><h3>ชื่อครูที่ปรึกษา</h3><p>ครูที่ปรึกษาโครงงาน</p></div>
+    <div class="head reveal"><div class="px">About the game</div><h2>เกี่ยวกับเกม</h2><p>ผู้เล่นรับบทเป็นนักทดลองผ้าอีโคปริ้นท์ในภูเก็ต ทดลองหาสูตรที่ให้สีและลายสวยที่สุด นำผ้าไปขาย แล้วใช้เงินปลดล็อกสิ่งใหม่</p></div>
+    <div class="loop">
+      <div class="card reveal"><h3>ทดลองทำผ้า</h3><p>เลือกพืช สารช่วยติดสี และเวลานึ่ง สังเกตว่าแต่ละตัวแปรทำให้สีและลายเปลี่ยนไปอย่างไร พร้อมจดผลการทดลอง</p></div>
+      <div class="card reveal"><h3>ขายผ้า</h3><p>นำผ้าไปขายและรับรายได้ ผ้าที่ลายสวยและคุณภาพดีขายได้ราคาสูงกว่า</p></div>
+      <div class="card reveal"><h3>ปลดล็อกของใหม่</h3><p>ใช้เงินปลดล็อกพืชชนิดใหม่ สารช่วยติดสี อุปกรณ์ และห้องทดลองที่ดีขึ้น</p></div>
+      <div class="card reveal"><h3>ค้นพบสูตรใหม่</h3><p>มีของให้ทดลองมากขึ้น ก็ค้นพบสูตรและลายใหม่ แล้ววนกลับไปทดลองต่อ</p></div>
     </div>
   </div>
 </section>
+
+<section class="s" id="team">
+  <div class="wrap">
+    <div class="head reveal"><div class="px">Credits</div><h2>ผู้จัดทำ</h2></div>
+    <div class="team">
+      <div class="card reveal"><h3>ชื่อ–นามสกุล</h3><p>ออกแบบและพัฒนาเว็บไซต์</p></div>
+      <div class="card reveal"><h3>ชื่อ–นามสกุล</h3><p>พัฒนาเกมบน Roblox</p></div>
+      <div class="card reveal"><h3>ชื่อครูที่ปรึกษา</h3><p>ครูที่ปรึกษาโครงงาน</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="big-cta">
+  <div class="wrap reveal">
+    <div class="px">Ready?</div>
+    <h2>พร้อมลองทำผ้าผืนแรกของคุณหรือยัง</h2>
+    <a class="btn play" href="#" target="_blank" rel="noopener">▶ เริ่มเกม</a>
+  </div>
+</div>
 </main>
 
-<footer>
-  <div class="wrap">
-    <h2>ลายผ้าเมืองภูเก็ต</h2>
-    <p>โครงงานเว็บเกมเพื่อส่งเสริมการเรียนรู้ภูมิปัญญาท้องถิ่น · ชื่อโรงเรียน · ปีการศึกษา</p>
-  </div>
-</footer>
+<footer>© 2026 ลายผ้าเมืองภูเก็ต · ชื่อโรงเรียน · ปีการศึกษา</footer>
 
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-title">
+  <div class="panel">
+    <button class="round x" id="close" aria-label="ปิด">×</button>
+    <div class="px" id="m-en"></div>
+    <h2 id="m-title"></h2>
+    <div class="pair">
+      <figure><div class="cloth" style="background:transparent"><div id="m-leaf"></div></div><figcaption>ตัวอย่างใบ (ภาพวาดจำลอง)</figcaption></figure>
+      <figure><div class="cloth" id="m-print"></div><figcaption>รอยพิมพ์บนผ้า (ตัวอย่างลักษณะ)</figcaption></figure>
+    </div>
+    <p id="m-desc"></p>
+    <p class="warn" id="m-safe"></p>
+  </div>
+</div>
+<div class="toast" id="toast" role="status">ยังไม่ได้ใส่ลิงก์เกม Roblox ในไฟล์ (ตัวแปร GAME_URL)</div>
+
+<script>
+/* ===== แก้ตรงนี้: ใส่ลิงก์เกม Roblox จริง ===== */
+const GAME_URL = "";
+
+/* ปุ่มเริ่มเกมทุกปุ่ม */
+document.querySelectorAll('.play').forEach(a=>{
+  if(GAME_URL){a.href=GAME_URL}
+  else a.addEventListener('click',e=>{e.preventDefault();const t=document.getElementById('toast');t.style.display='block';setTimeout(()=>t.style.display='none',2600)});
+});
+
+/* ใบไม้ SVG */
+function leaf(c,shape){
+  const shapes={
+    oval:'M50 6C80 26 84 70 50 94 16 70 20 26 50 6z',
+    long:'M50 4C70 24 72 74 50 96 28 74 30 24 50 4z',
+    heart:'M50 94C14 70 6 34 30 18c10-6 16 0 20 8 4-8 10-14 20-8 24 16 16 52-20 76z',
+    wide:'M50 8C92 24 96 66 50 92 4 66 8 24 50 8z'
+  };
+  return `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="${shapes[shape]}" fill="${c}"/><path d="M50 12V96M50 40L30 28M50 40L70 28M50 62L28 50M50 62L72 50" stroke="#ffffff66" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>`;
+}
+
+/* ใบไม้ร่วงในหน้าแรก */
+const lw=document.getElementById('leaves'),cols=['#3fc1b0','#f2c14e','#e8737a','#6fbf73'],sh=['oval','long','heart','wide'];
+for(let i=0;i<14;i++){
+  const d=document.createElement('div');d.className='leaf-fall';d.innerHTML=leaf(cols[i%4],sh[i%4]);
+  d.style.left=(Math.random()*100)+'%';d.style.animationDuration=(12+Math.random()*14)+'s';d.style.animationDelay=(-Math.random()*20)+'s';
+  d.style.setProperty('--dx',(Math.random()*160-80)+'px');d.style.setProperty('--rot',(Math.random()*540-270)+'deg');
+  d.style.width=(22+Math.random()*28)+'px';lw.appendChild(d);
+}
+
+/* ด่าน */
+const scenes=[
+  ['เก็บและเลือกใบไม้ดอกไม้','เลือกพืชที่ให้สีและลายชัด ใบสดมักให้ลายดีกว่าใบแห้ง','#12433f','#3fc1b0','oval'],
+  ['เตรียมผ้า','ซักล้างผ้าให้สะอาด แล้วแช่น้ำยาช่วยให้สีติด (มอร์แดนท์) เพื่อให้ผ้ารับสีจากพืชได้ดี','#3a2f12','#f2c14e','wide'],
+  ['จัดวางลายบนผ้า','ปูผ้าให้เรียบ แล้วจัดวางใบไม้ดอกไม้ให้เกิดองค์ประกอบลายตามต้องการ','#40202a','#e8737a','heart'],
+  ['ม้วนและมัดให้แน่น','พับผ้าทับใบไม้ ม้วนรอบแกน แล้วมัดให้แน่น เพื่อให้ใบไม้แนบกับผ้าตลอดการนึ่ง','#1a3550','#7fb3ff','long'],
+  ['นึ่ง คลี่ผ้า และผึ่งให้แห้ง','นึ่งตามเวลา ปล่อยให้เย็น แล้วคลี่ผ้าออกดูลาย ผึ่งให้แห้งในที่ร่ม','#2c3f1c','#9bd86a','oval']
+];
+const track=document.getElementById('track');
+scenes.forEach((s,i)=>{
+  const n=String(i+1).padStart(2,'0');
+  track.insertAdjacentHTML('beforeend',`<article class="scene"><div class="art" style="background:linear-gradient(135deg,${s[2]},#07151f)"><span class="big">${n}</span>${leaf(s[3],s[4])}</div><div class="body"><span class="tag">ด่าน ${i+1}</span><h3>${s[0]}</h3><p>${s[1]}</p></div></article>`);
+});
+const cards=[...track.children],count=document.getElementById('count');
+function idx(){const w=cards[0].offsetWidth+18;return Math.min(cards.length-1,Math.round(track.scrollLeft/w))}
+function go(d){const w=cards[0].offsetWidth+18;track.scrollTo({left:(idx()+d)*w,behavior:'smooth'})}
+document.getElementById('next').onclick=()=>go(1);
+document.getElementById('prev').onclick=()=>go(-1);
+track.addEventListener('scroll',()=>{count.textContent=String(idx()+1).padStart(2,'0')+' / 0'+cards.length},{passive:true});
+
+/* สมุดพรรณไม้ (ตัวอย่าง: แทนด้วยข้อมูลจริงของโครงงาน) */
+const plants=[
+  ['ใบสัก','Teak','oval','#5f8f4a','#b0546a','ใบใหญ่ เส้นใบชัด มักให้โทนสีแดงอมม่วงหรือชมพูเมื่อพิมพ์บนผ้า','ใบสดอาจมีขนระคายเคืองผิว ควรสวมถุงมือ'],
+  ['ใบหูกวาง','Indian almond','wide','#6f9f4c','#c9a23c','ใบกว้างเส้นใบเรียงชัด มักให้โทนเหลืองถึงน้ำตาลอ่อน','ล้างมือหลังสัมผัส'],
+  ['ใบยูคาลิปตัส','Eucalyptus','long','#4f8f86','#c8743a','ใบเรียวยาว มักให้โทนส้มอมน้ำตาลและเส้นใบคม','น้ำมันในใบอาจระคายเคือง'],
+  ['ใบมะม่วง','Mango leaf','long','#4c8a4a','#8d9b3c','ใบยาวเรียว ผิวเรียบ มักให้โทนเขียวอมเหลือง','ยางอาจทำให้ผิวระคายเคืองในบางคน'],
+  ['ดอกดาวกระจาย','Cosmos','heart','#e8737a','#d9648a','ดอกสีสดให้ร่องรอยกลมและกลีบเป็นจุดสี','ระวังการแพ้เกสร'],
+  ['ใบกระเพรา','Basil leaf','heart','#4c8a4a','#7a9a3a','ใบเล็กขอบเรียบ เหมาะกับการจัดเป็นลายเล็ก ๆ','ล้างมือหลังสัมผัส']
+];
+const herb=document.getElementById('herb');
+plants.forEach((p,i)=>{
+  herb.insertAdjacentHTML('beforeend',`<button data-i="${i}" aria-label="ดูข้อมูล ${p[0]}">${leaf(p[3],p[2])}<b>${p[0]}</b><small>${p[1]}</small></button>`);
+});
+const modal=document.getElementById('modal');let lastBtn;
+herb.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;lastBtn=b;const p=plants[b.dataset.i];
+  document.getElementById('m-en').textContent=p[1];
+  document.getElementById('m-title').textContent=p[0];
+  document.getElementById('m-leaf').innerHTML=leaf(p[3],p[2]).replace('<svg','<svg style="width:84px"');
+  document.getElementById('m-print').innerHTML=leaf(p[4],p[2]).replace('<svg','<svg style="width:84px;opacity:.85"');
+  document.getElementById('m-desc').textContent='แนวโน้มที่คาดหมายจากลักษณะใบ: '+p[5]+' (ผลจริงขึ้นกับชนิดผ้า ความสดของใบ และวิธีเตรียมผ้า)';
+  document.getElementById('m-safe').innerHTML='<b>ความปลอดภัย:</b> '+p[6];
+  modal.classList.add('open');document.getElementById('close').focus();
+});
+function closeM(){modal.classList.remove('open');lastBtn&&lastBtn.focus()}
+document.getElementById('close').onclick=closeM;
+modal.addEventListener('click',e=>{if(e.target===modal)closeM()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))closeM()});
+
+/* เลื่อนแล้วค่อย ๆ ปรากฏ */
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
 </body>
 </html>
