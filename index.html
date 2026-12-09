@@ -131,6 +131,18 @@ section.s.alt{background:var(--bg2)}
   .lab.L .sw{margin:0 .4em -.05em 0}
 }
 
+/* pop-out ใบไม้ตอนกดจุดเลข */
+.pop{position:absolute;z-index:30;width:240px;text-align:center;pointer-events:none;opacity:0;transform:scale(.3);transform-origin:50% 100px;transition:transform .35s cubic-bezier(.2,1.4,.4,1),opacity .2s}
+.pop.show{opacity:1;transform:scale(1);pointer-events:auto}
+.pop .lens{width:200px;height:200px;margin:0 auto;border-radius:50%;border:4px solid var(--sun);box-shadow:0 14px 44px #000b,0 0 0 6px #ffffff22;background-repeat:no-repeat;background-color:#0b2230}
+.pop .tip{position:relative;margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;text-align:left;box-shadow:0 10px 30px #0009;font-size:.88rem;line-height:1.45}
+.pop .tip h3{font-size:1rem;margin:0 0 .2em;color:var(--sun)}
+.pop .tip p{margin:.15em 0;color:var(--muted)}
+.pop .tip p.c{color:var(--ink)}
+.pop .tip .sw{display:inline-block;width:.85em;height:.85em;border-radius:50%;border:1px solid #fff8;margin-right:.4em}
+.pop .x{position:absolute;top:4px;right:6px;background:none;border:0;color:var(--muted);font-size:1.1rem;cursor:pointer;padding:2px 6px}
+.pin.on{z-index:5}
+
 /* mind map */
 .mm{position:relative;max-width:1100px;margin:0 auto;aspect-ratio:1000/700;container-type:inline-size}
 .mm svg{position:absolute;inset:0;width:100%;height:100%}
@@ -224,7 +236,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
 
 <section class="s" id="fabric">
   <div class="wrap">
-    <div class="head reveal"><div class="px">Real fabric</div><h2>ผ้าผืนจริง ดูที่มาของแต่ละสี</h2><p>ผ้าอีโคปริ้นท์ที่ทำออกมาจริง ชี้ดูได้ว่าสีพื้นและลายแต่ละจุดมาจากพืชอะไร เอาเมาส์ไปชี้ที่หมายเลขหรือข้อความเพื่อเน้นจุดนั้น (บนมือถือ ดูหมายเลขบนผ้าแล้วอ่านรายการด้านล่าง)</p></div>
+    <div class="head reveal"><div class="px">Real fabric</div><h2>ผ้าผืนจริง ดูที่มาของแต่ละสี</h2><p>ผ้าอีโคปริ้นท์ที่ทำออกมาจริง ชี้ดูได้ว่าสีพื้นและลายแต่ละจุดมาจากพืชอะไร กดที่หมายเลขบนผ้า แล้วใบไม้จะซูมเด้งออกมาพร้อมคำอธิบาย (กดซ้ำ กด × หรือกดที่ว่างเพื่อปิด)</p></div>
     <div class="stage" id="stage">
       <div class="fimg" id="fimg"><img src="fabric.jpg" alt="นักเรียนสองคนถือผ้าอีโคปริ้นท์สีเหลืองที่พิมพ์ลายใบไม้และดอกไม้" loading="lazy"></div>
       <svg class="lines" id="lines" viewBox="0 0 1000 740" aria-hidden="true"></svg>
@@ -415,6 +427,39 @@ const ITEMS=[
     e.addEventListener('mouseenter',()=>set(e.dataset.id,true));e.addEventListener('mouseleave',()=>set(e.dataset.id,false));
     e.addEventListener('focusin',()=>set(e.dataset.id,true));e.addEventListener('focusout',()=>set(e.dataset.id,false));
   });
+
+  /* ===== กดจุดเลข แล้วใบไม้ซูมเด้งออกมา ===== */
+  const ZOOM=3,LENS=200;
+  const img=fimg.querySelector('img');
+  const pop=document.createElement('div');pop.className='pop';pop.setAttribute('role','dialog');
+  pop.innerHTML='<div class="lens"></div><div class="tip"><button class="x" type="button" aria-label="ปิด">×</button><h3></h3><p class="c"></p><p class="lk"></p><p class="tp"></p></div>';
+  stage.appendChild(pop);
+  const lens=pop.querySelector('.lens');let cur=null;
+  function closePop(){pop.classList.remove('show');if(cur){cur.classList.remove('on');cur=null}}
+  function openPop(pin){
+    const it=ordered[pin.dataset.id-1];
+    if(cur===pin){closePop();return}
+    closePop();cur=pin;pin.classList.add('on');
+    const W=img.clientWidth,H=img.clientHeight;
+    lens.style.backgroundImage='url("'+(img.currentSrc||img.src)+'")';
+    lens.style.backgroundSize=(W*ZOOM)+'px '+(H*ZOOM)+'px';
+    lens.style.backgroundPosition=(-(it.pin[0]*W*ZOOM-LENS/2))+'px '+(-(it.pin[1]*H*ZOOM-LENS/2))+'px';
+    pop.querySelector('h3').textContent=it.n+'. '+it.title;
+    pop.querySelector('.c').innerHTML='<i class="sw" style="background:'+it.sw+'"></i>'+it.color;
+    pop.querySelector('.lk').textContent=it.look;
+    pop.querySelector('.tp').textContent=it.tip;
+    const sr=stage.getBoundingClientRect(),pr=pin.getBoundingClientRect();
+    const cx=pr.left+pr.width/2-sr.left,cy=pr.top+pr.height/2-sr.top;
+    const left=Math.max(4,Math.min(sr.width-240-4,cx-120));
+    pop.style.left=left+'px';pop.style.top=(cy-LENS/2)+'px';
+    pop.style.transformOrigin=(cx-left)+'px '+(LENS/2)+'px';
+    requestAnimationFrame(()=>pop.classList.add('show'));
+  }
+  stage.querySelectorAll('.pin').forEach(p=>p.addEventListener('click',e=>{e.stopPropagation();openPop(p)}));
+  pop.addEventListener('click',e=>{e.stopPropagation();if(e.target.closest('.x')||e.target.closest('.lens'))closePop()});
+  document.addEventListener('click',closePop);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closePop()});
+  window.addEventListener('resize',closePop);
 
   /* mind map */
   const mm=document.getElementById('mm'),ms=document.getElementById('mmsvg'),ml=document.getElementById('mmlist');
