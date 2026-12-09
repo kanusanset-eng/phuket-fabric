@@ -101,6 +101,50 @@ section.s.alt{background:var(--bg2)}
 .pair svg{width:84px}
 .pair figcaption{font-size:.85rem;color:var(--muted);margin-top:6px}
 
+
+/* real fabric callouts */
+.stage{position:relative;max-width:1100px;margin:0 auto;aspect-ratio:1000/740;container-type:inline-size}
+.fimg{position:absolute;left:24%;top:1.892%;width:52%;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 18px 50px #0007}
+.fimg img{display:block;width:100%;height:auto}
+.pin{position:absolute;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;background:var(--sun);color:#10283f;font:700 .8rem "Prompt",sans-serif;display:grid;place-items:center;border:2px solid #fff;box-shadow:0 2px 8px #000a;padding:0;cursor:pointer;transition:transform .15s}
+.pin.on,.pin:focus-visible{transform:scale(1.25);background:#fff}
+.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.lines .u{stroke:#07151f;stroke-opacity:.55;stroke-width:4.5;fill:none}
+.lines .ln{stroke:#fff;stroke-width:1.8;fill:none;transition:stroke .15s}
+.lines .ln.on{stroke:var(--sun);stroke-width:2.6}
+.lab{position:absolute;width:20.5%;transform:translateY(-50%);transition:opacity .15s}
+.lab.L{left:0;text-align:right}.lab.R{right:0;text-align:left}
+.lab .num{display:inline-grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;background:var(--sun);color:#10283f;font:700 .8rem "Prompt",sans-serif;margin-bottom:.2em}
+.lab h3{font-size:clamp(.9rem,1.7cqw,1.1rem);margin:0 0 .15em}
+.lab p{margin:0;color:var(--muted);font-size:clamp(.78rem,1.3cqw,.92rem);line-height:1.45}
+.lab p.c{color:var(--ink)}
+.lab .sw{display:inline-block;width:.85em;height:.85em;border-radius:50%;border:1px solid #fff8;margin:0 .4em -.05em 0;vertical-align:baseline}
+.lab.L .sw{margin:0 0 -.05em .4em;float:none;order:2}
+.lab.on h3{color:var(--sun)}
+@media (max-width:859px){
+  .stage{aspect-ratio:auto;container-type:normal}
+  .fimg{position:relative;left:auto;top:auto;width:100%;max-width:520px;margin:0 auto}
+  .lines{display:none}
+  .lab{position:static;width:auto;transform:none;text-align:left!important;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px}
+  .lab .num{float:left;margin:0 10px 0 0}
+  .lab h3{font-size:1.05rem}.lab p{font-size:.92rem}
+  .lab.L .sw{margin:0 .4em -.05em 0}
+}
+
+/* mind map */
+.mm{position:relative;max-width:1100px;margin:0 auto;aspect-ratio:1000/700;container-type:inline-size}
+.mm svg{position:absolute;inset:0;width:100%;height:100%}
+.mm .core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:15%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;text-align:center;background:var(--sun);color:#10283f;font-family:"Prompt",sans-serif;font-weight:700;font-size:clamp(.8rem,1.7cqw,1.1rem);line-height:1.25;box-shadow:0 0 0 8px #f2c14e22}
+.mm .bn{position:absolute;transform:translate(-50%,-50%);width:17%;text-align:center;border:2px solid var(--c);border-radius:999px;background:var(--card);padding:.35em .5em;font-family:"Prompt",sans-serif;font-weight:600;font-size:clamp(.78rem,1.55cqw,1rem);line-height:1.25}
+.mm .ch{position:absolute;transform:translate(-50%,-50%);width:19.5%;background:#ffffff08;border:1px solid var(--line);border-left:3px solid var(--c);border-radius:10px;padding:.3em .65em;font-size:clamp(.68rem,1.25cqw,.86rem);line-height:1.35;color:var(--muted)}
+.mm .ch b{color:var(--ink);font-weight:600;margin-right:.35em}
+.mm-list{display:none}
+.mm-list details{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:12px;padding:10px 14px;margin-top:10px}
+.mm-list summary{cursor:pointer;font-family:"Prompt",sans-serif;font-weight:600}
+.mm-list p{margin:.4em 0 0;color:var(--muted);font-size:.95rem}
+.mm-list p b{color:var(--ink)}
+@media (max-width:859px){.mm{display:none}.mm-list{display:block}}
+
 /* loop */
 .loop{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));counter-reset:l}
 .loop .card{counter-increment:l;position:relative;padding-top:46px}
@@ -124,6 +168,8 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
     <a class="brand" href="#home">ลายผ้า<span>เมืองภูเก็ต</span></a>
     <a class="l" href="#about">ที่มา</a>
     <a class="l" href="#process">ขั้นตอน</a>
+    <a class="l" href="#fabric">ผ้าจริง</a>
+    <a class="l" href="#mindmap">แผนผังใบไม้</a>
     <a class="l" href="#herbarium">สมุดพรรณไม้</a>
     <a class="l" href="#game">เกี่ยวกับเกม</a>
     <a class="l" href="#team">ผู้จัดทำ</a>
@@ -173,6 +219,25 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
       <button class="round" id="next" aria-label="ด่านถัดไป">›</button>
     </div>
     <div class="track" id="track"></div>
+  </div>
+</section>
+
+<section class="s" id="fabric">
+  <div class="wrap">
+    <div class="head reveal"><div class="px">Real fabric</div><h2>ผ้าผืนจริง ดูที่มาของแต่ละสี</h2><p>ผ้าอีโคปริ้นท์ที่ทำออกมาจริง ชี้ดูได้ว่าสีพื้นและลายแต่ละจุดมาจากพืชอะไร เอาเมาส์ไปชี้ที่หมายเลขหรือข้อความเพื่อเน้นจุดนั้น (บนมือถือ ดูหมายเลขบนผ้าแล้วอ่านรายการด้านล่าง)</p></div>
+    <div class="stage" id="stage">
+      <div class="fimg" id="fimg"><img src="fabric.jpg" alt="นักเรียนสองคนถือผ้าอีโคปริ้นท์สีเหลืองที่พิมพ์ลายใบไม้และดอกไม้" loading="lazy"></div>
+      <svg class="lines" id="lines" viewBox="0 0 1000 740" aria-hidden="true"></svg>
+    </div>
+    <p class="warn">หมายเหตุ: ชื่อพืชและสีในส่วนนี้เป็นตัวอย่างที่ประมาณจากรูปร่างใบในภาพ ปรับให้ตรงกับพืชและสารช่วยติดสีที่ใช้จริงก่อนเผยแพร่ (แก้ได้ที่ตัวแปร ITEMS ท้ายไฟล์)</p>
+  </div>
+</section>
+
+<section class="s alt" id="mindmap">
+  <div class="wrap">
+    <div class="head reveal"><div class="px">Mind map</div><h2>แผนผังใบไม้บนผืนผ้า</h2><p>สรุปพืชแต่ละชนิดที่ใช้ในผืนนี้ ลักษณะของใบ สีที่ได้ และเกร็ดเล็ก ๆ ที่ควรรู้</p></div>
+    <div class="mm" id="mm"><svg id="mmsvg" viewBox="0 0 1000 700" aria-hidden="true"></svg><div class="core">ผ้าอีโคปริ้นท์<br>ผืนนี้</div></div>
+    <div class="mm-list" id="mmlist"></div>
   </div>
 </section>
 
@@ -311,6 +376,63 @@ function closeM(){modal.classList.remove('open');lastBtn&&lastBtn.focus()}
 document.getElementById('close').onclick=closeM;
 modal.addEventListener('click',e=>{if(e.target===modal)closeM()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))closeM()});
+
+
+/* ===== ผ้าผืนจริง + แผนผังใบไม้ =====
+   แก้ข้อมูลตรงนี้ให้ตรงกับพืชที่ใช้จริง
+   side: L/R  slot: ลำดับบน→ล่างในฝั่งนั้น (0-3)
+   pin: ตำแหน่งบนรูป [x,y] เป็นสัดส่วน 0-1  sw: สีตัวอย่าง */
+const ITEMS=[
+  {side:'L',slot:1,pin:[.10,.567],title:'ใบมะละกอ',color:'ขาวครีม',sw:'#efe6cf',look:'ใบแฉกลึกเหมือนฝ่ามือ',tip:'แนบผ้าให้แน่น ขอบแฉกจะคม'},
+  {side:'L',slot:0,pin:[.172,.58],title:'ใบสัก',color:'น้ำตาลอมชมพูถึงแดง',sw:'#b5654f',look:'ใบรูปไข่ใหญ่ เส้นใบชัด',tip:'ใบสดมีขน ควรสวมถุงมือ'},
+  {side:'L',slot:2,pin:[.167,.71],title:'ใบกระถิน / ใบฝอย',color:'เขียวมะกอก',sw:'#8aa04a',look:'ใบย่อยเรียงละเอียดคล้ายขนนก',tip:'ให้ลายขนนกละเอียด'},
+  {side:'L',slot:3,pin:[.424,.81],title:'ใบโพธิ์',color:'เทาเขียว',sw:'#9aa598',look:'ใบรูปหัวใจ ปลายยาว',tip:'ผิวเรียบ เห็นรูปทรงเต็มใบ'},
+  {side:'R',slot:0,pin:[.51,.487],title:'สีพื้นผ้าเหลือง',color:'เหลืองทอง',sw:'#f2b63a',look:'พืชให้สีเหลือง เช่น ขมิ้น ดาวเรือง แก่นขนุน',tip:'ย้อมก่อนวางลาย ช่วยให้ลายเด่น'},
+  {side:'R',slot:1,pin:[.795,.52],title:'ดอกกลีบรูปดาว',color:'น้ำตาลมะกอก',sw:'#8b7a3a',look:'กลีบแผ่เป็นรูปดาว',tip:'วางเป็นจุดกลางของลาย'},
+  {side:'R',slot:2,pin:[.61,.54],title:'ใบเขียวเว้าโค้ง',color:'เขียวสด',sw:'#5f9a50',look:'ใบกลมเว้าเป็นแฉกโค้ง',tip:'ใบสดมักให้รอยชัดกว่าใบแห้ง'},
+  {side:'R',slot:3,pin:[.578,.667],title:'ใบรูปรียาว',color:'ครีมอมเขียวอ่อน',sw:'#e6dfb8',look:'ใบเรียวยาว ผิวเรียบ',tip:'ใช้เป็นแนวยาวคั่นลาย'}
+];
+(function(){
+  const stage=document.getElementById('stage'),fimg=document.getElementById('fimg'),svg=document.getElementById('lines');
+  const slotY=[110,270,430,590];
+  const ordered=[...ITEMS.filter(i=>i.side==='L').sort((a,b)=>a.slot-b.slot),...ITEMS.filter(i=>i.side==='R').sort((a,b)=>a.slot-b.slot)];
+  let paths='',under='';
+  ordered.forEach((it,k)=>{
+    it.n=k+1;
+    const px=240+it.pin[0]*520,py=14+it.pin[1]*693,ay=slotY[it.slot],ax=it.side==='L'?215:785;
+    const d=`M${ax} ${ay}L${px.toFixed(1)} ${py.toFixed(1)}`;
+    under+=`<path class="u" d="${d}"/>`;paths+=`<path class="ln" data-id="${it.n}" d="${d}"/>`;
+    const pin=document.createElement('button');pin.type='button';pin.className='pin';pin.dataset.id=it.n;pin.textContent=it.n;
+    pin.style.left=(it.pin[0]*100)+'%';pin.style.top=(it.pin[1]*100)+'%';pin.setAttribute('aria-label',it.n+' '+it.title);
+    fimg.appendChild(pin);
+    const lab=document.createElement('div');lab.className='lab '+it.side;lab.dataset.id=it.n;lab.style.top=(ay/740*100)+'%';
+    lab.innerHTML=`<span class="num">${it.n}</span><h3>${it.title}</h3><p class="c"><i class="sw" style="background:${it.sw}"></i>${it.color}</p><p>${it.look}</p><p>${it.tip}</p>`;
+    stage.appendChild(lab);
+  });
+  svg.innerHTML=under+paths;
+  const set=(id,on)=>document.querySelectorAll('[data-id="'+id+'"]').forEach(e=>e.classList.toggle('on',on));
+  stage.querySelectorAll('.pin,.lab').forEach(e=>{
+    e.addEventListener('mouseenter',()=>set(e.dataset.id,true));e.addEventListener('mouseleave',()=>set(e.dataset.id,false));
+    e.addEventListener('focusin',()=>set(e.dataset.id,true));e.addEventListener('focusout',()=>set(e.dataset.id,false));
+  });
+
+  /* mind map */
+  const mm=document.getElementById('mm'),ms=document.getElementById('mmsvg'),ml=document.getElementById('mmlist');
+  const by=[90,265,440,615];let lines='',list='';
+  ordered.forEach(it=>{
+    const L=it.side==='L',y=by[it.slot],bx=L?300:700,edge=L?bx-85:bx+85,cx=L?95:905,cedge=L?cx+97.5:cx-97.5,core=L?430:570,bedge=L?bx+85:bx-85;
+    lines+=`<path d="M${core} 350C${(core+bedge)/2} 350 ${(core+bedge)/2} ${y} ${bedge} ${y}" stroke="${it.sw}" stroke-width="2.5" fill="none" opacity=".85"/>`;
+    const kids=[['ลักษณะ',it.look],['สีที่ได้',it.color],['เกร็ด',it.tip]];
+    const n=document.createElement('div');n.className='bn';n.style.cssText=`left:${bx/10}%;top:${y/7}%;--c:${it.sw}`;n.textContent=it.title;mm.appendChild(n);
+    kids.forEach((kd,j)=>{
+      const cy=y+(j-1)*52;
+      lines+=`<path d="M${edge} ${y}C${(edge+cedge)/2} ${y} ${(edge+cedge)/2} ${cy} ${cedge} ${cy}" stroke="${it.sw}" stroke-width="1.6" fill="none" opacity=".7"/>`;
+      const c=document.createElement('div');c.className='ch';c.style.cssText=`left:${cx/10}%;top:${cy/7}%;--c:${it.sw}`;c.innerHTML=`<b>${kd[0]}</b>${kd[1]}`;mm.appendChild(c);
+    });
+    list+=`<details style="--c:${it.sw}"><summary>${it.title}</summary><p><b>ลักษณะ</b> ${it.look}</p><p><b>สีที่ได้</b> ${it.color}</p><p><b>เกร็ด</b> ${it.tip}</p></details>`;
+  });
+  ms.innerHTML=lines;ml.innerHTML=list;
+})();
 
 /* เลื่อนแล้วค่อย ๆ ปรากฏ */
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.15});
